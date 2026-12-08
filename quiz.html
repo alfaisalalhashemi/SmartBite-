@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Bite - اختبر معلوماتك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+         <nav class="navbar">
+            <a href="index.html" class="logo">
+        
+                <span class="logo-text">Smart Bite🍏</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="calculator.html">حاسبة صحية</a></li>
+                <li><a href="lunchbox.html">الوجبة الصحية</a></li>
+                <li><a href="nutrition facts.html">حقائق و طب</a></li>
+                <li><a href="fitness.html">اللياقة البدنية</a></li>
+                <li><a href="quiz.html"class="active">اختبر معلوماتك</a></li>
+                <li><a href="about.html">من نحن</a></li>
+            </ul>
+         </nav>
+    </header> 
+     <style>
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+
+        .quiz-question h3 {
+            margin-bottom: 15px;
+            color: #263238;
+        }
+
+
+        .option {
+            display: block;
+            padding: 10px;
+            margin: 8px 0;
+            background: #f5f8f7;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+
+        .option:hover {
+            background: #e4f5eb;
+        }
+
+
+        .option input {
+            margin-left: 8px;
+        }
+
+
+        .submit-btn {
+            display: block;
+            margin: 25px auto;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 10px;
+            background: #27ae60;
+            color: white;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+
+        .submit-btn:hover {
+            background: #219150;
+        }
+
+
+        #result {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            margin-top: 25px;
+            background: #eaf8ef;
+            border-radius: 12px;
+        }
+
+
+        #result h2 {
+            color: #219150;
+        }
+
+
+        .score {
+            font-size: 35px;
+            font-weight: bold;
+            color: #219150;
+            margin: 15px;
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="container">
+
+
+    <h1 class="page-title">اختبار الثقافة الغذائية التفاعلي 🥗</h1>
+
+
+    <div class="card-box">
+        <h2>مرحباً بك في اختبار SmartBite!</h2>
+        <p>اختبر معلوماتك الغذائية من خلال الإجابة عن الأسئلة العشرة التالية.</p>
+        <p><strong>ملاحظة:</strong> لكل سؤال درجة واحدة، اختر إجابة واحدة لكل سؤال.</p>
+    </div>
+
+
+    <form id="quizForm">
+
+
+        <div class="quiz-question">
+            <h3>1. ما الفيتامين الذي يساعد الجسم على امتصاص الكالسيوم؟</h3>
+            <label class="option"><input type="radio" name="q1" value="a"> فيتامين C</label>
+            <label class="option"><input type="radio" name="q1" value="b"> فيتامين D</label>
+            <label class="option"><input type="radio" name="q1" value="c"> فيتامين K</label>
+        </div>
+
+
+        <div class="quiz-question">
+            <h3>2. أي من الأطعمة التالية يُعد مصدراً للبروتين؟</h3>
+            <label class="option"><input type="radio" name="q2" value="a"> البيض</label>
+            <label class="option"><input type="radio" name="q2" value="b"> السكر</label>
+            <label class="option"><input type="radio" name="q2" value="c"> الزيت</label>
+        </div>
+
+
+        <div class="quiz-question">
+            <h3>3. ما العنصر الغذائي المهم لصحة العظام والأسنان؟</h3>
+            <label class="option"><input type="radio" name="q3" value="a"> الحديد</label>
+            <label class="option"><input type="radio" name="q3" value="b"> الصوديوم</label>
+            <label class="option"><input type="radio" name="q3" value="c"> الكالسيوم</label>
+        </div>
+
+
+        <div class="quiz-question">
+            <h3>4. أي من الأطعمة التالية يحتوي على الألياف الغذائية؟</h3>
+            <label class="option"><input type="radio" name="q4" value="a"> التفاح</label>
+            <label class="option"><input type="radio" name="q4" value="b"> الزبدة</label>
+            <label class="option"><input type="radio" name="q4" value="c"> الزيت</label>
+        </div>
+
+
+        <div class="quiz-question">
+            <h3>5. ما الوظيفة الأساسية للماء في الجسم؟</h3>
+            <label class="option"><input type="radio" name="q5" value="a"> توفير البروتين</label>
+            <label class="option"><input type="radio" name="q5" value="b"> تنظيم درجة حرارة الجسم</label>
+            <label class="option"><input type="radio" name="q5" value="c"> تكوين العظام وحده</label>
+        </div>
+
+
+        <div class="quiz-question">
+            <h3>6. أي فيتامين يوجد بكثرة في البرتقال؟</h3>
+            <label class="option"><input type="radio" name="q6" value="a"> فيتامين A</label>
+            <label class="option"><input type="radio" name="q6" value="b"> فيتامين D</label>
+            <label class="option"><input type="radio" name="q6" value="c"> فيتامين C</label>
+        </div>
+
+
+        <div class="quiz-question">
+            <h3>7. ما المعدن الذي يساعد على نقل الأكسجين في الدم؟</h3>
+            <label class="option"><input type="radio" name="q7" value="a"> الحديد</label>
+            <label class="option"><input type="radio" name="q7" value="b"> الكالسيوم</label>
+            <label class="option"><input type="radio" name="q7" value="c"> اليود</label>
+        </div>
+
+
+        <div class="quiz-question">
+            <h3>8. أي من الخيارات التالية يمثل وجبة متوازنة؟</h3>
+            <label class="option"><input type="radio" name="q8" value="a"> الحلوى فقط</label>
+            <label class="option"><input type="radio" name="q8" value="b"> خضراوات وأرز ودجاج</label>
+            <label class="option"><input type="radio" name="q8" value="c"> رقائق البطاطس فقط</label>
+        </div>
+
+
+        <div class="quiz-question">
+            <h3>9. ما فائدة الألياف الغذائية؟</h3>
+            <label class="option"><input type="radio" name="q9" value="a"> دعم صحة الجهاز الهضمي</label>
+            <label class="option"><input type="radio" name="q9" value="b"> زيادة كمية السكر</label>
+            <label class="option"><input type="radio" name="q9" value="c"> إلغاء الحاجة إلى الماء</label>
+        </div>
+
+
+        <div class="quiz-question">
+            <h3>10. أي من التالي يُعد من الحبوب الكاملة؟</h3>
+            <label class="option"><input type="radio" name="q10" value="a"> الحلوى</label>
+            <label class="option"><input type="radio" name="q10" value="b"> الشوفان</label>
+            <label class="option"><input type="radio" name="q10" value="c"> الزبدة</label>
+        </div>
+
+
+        <button type="button" class="submit-btn" onclick="calculateScore()">
+            إنهاء الاختبار وإظهار النتيجة
+        </button>
+
+
+    </form>
+
+
+    <div id="result">
+        <h2>🎉 انتهى الاختبار!</h2>
+        <div class="score" id="score"></div>
+        <p id="correctAnswers"></p>
+        <p id="wrongAnswers"></p>
+        <h3 id="message"></h3>
+        <button class="submit-btn" onclick="location.reload()">
+            إعادة الاختبار
+        </button>
+    </div>
+
+
+</div>
+
+
+<script>
+    function calculateScore() {
+
+
+        const answers = {
+            q1: "b",
+            q2: "a",
+            q3: "c",
+            q4: "a",
+            q5: "b",
+            q6: "c",
+            q7: "a",
+            q8: "b",
+            q9: "a",
+            q10: "b"
+        };
+
+
+        let score = 0;
+        let total = Object.keys(answers).length;
+
+
+        for (let question in answers) {
+            let selected = document.querySelector(
+                'input[name="' + question + '"]:checked'
+            );
+
+
+            if (selected && selected.value === answers[question]) {
+                score++;
+            }
+        }
+
+
+        let wrong = total - score;
+        let percentage = (score / total) * 100;
+
+
+        document.getElementById("score").textContent =
+            score + " / " + total;
+
+
+        document.getElementById("correctAnswers").textContent =
+            "الإجابات الصحيحة: " + score;
+
+
+        document.getElementById("wrongAnswers").textContent =
+            "الإجابات الخاطئة أو غير المجابة: " + wrong;
+
+
+        let message = "";
+
+
+        if (percentage === 100) {
+            message = "ممتاز! لقد أجبت عن جميع الأسئلة بشكل صحيح 🌟";
+        } else if (percentage >= 70) {
+            message = "أحسنت! لديك معلومات غذائية جيدة 👏";
+        } else if (percentage >= 50) {
+            message = "عمل جيد! واصل التعلم وتطوير معلوماتك 💚";
+        } else {
+            message = "لا تستسلم! اقرأ حقائق التغذية وحاول مرة أخرى 📚";
+        }
+
+
+        document.getElementById("message").textContent = message;
+
+
+        document.getElementById("result").style.display = "block";
+
+
+        document.getElementById("result").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+</script>
+
+<div style="text-align: center; width: 100%; margin-top: 20px;">
+    جميع الحقوق محفوظة © 2026 SmartBite-hafsa altauuni
+        </div>
+
+
+</body>
+</html>

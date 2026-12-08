@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Bite - حاسبة صحية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+    <header>
+         <nav class="navbar">
+            <a href="index.html" class="logo">
+        
+                <span class="logo-text">Smart Bite🍏</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" >الرئيسية</a></li>
+                <li><a href="calculator.html"class="active">حاسبة صحية</a></li>
+                <li><a href="lunchbox.html">الوجبة الصحية</a></li>
+                <li><a href="nutrition facts.html">حقائق و طب</a></li>
+                <li><a href="fitness.html">اللياقة البدنية</a></li>
+                <li><a href="quiz.html">اختبر معلوماتك</a></li>
+                <li><a href="about.html">من نحن</a></li>
+            </ul>
+         </nav>
+    </header> 
+     <div class="container">
+        <h1 class="page-title">حاسبة مؤشر كتلة الجسم (BMI) واحتياج الماء</h1>
+        <div class="card-box" style="max-width: 600px; margin: 0 auto;">
+            <div style="margin-bottom: 1rem;">
+                <label>الوزن (كيلوجرام):</label>
+                <input type="number" id="weight" placeholder="مثال: 55" style="width: 100%; padding: 0.8rem; margin-top: 0.5rem; border: 1px solid #ccc; border-radius: 6px;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label>الطول (سنتيمتر):</label>
+                <input type="number" id="height" placeholder="مثال: 160" style="width: 100%; padding: 0.8rem; margin-top: 0.5rem; border: 1px solid #ccc; border-radius: 6px;">
+            </div>
+            <button onclick="calculateBMI()" class="btn" style="width: 100%;">احسب الآن</button>
+
+
+            <div id="result" style="margin-top: 1.5rem; font-weight: bold; text-align: center;"></div>
+        </div>
+    </div>
+
+
+    <script>
+        function calculateBMI() {
+            let weight = parseFloat(document.getElementById('weight').value);
+            let height = parseFloat(document.getElementById('height').value) / 100;
+
+
+            if (!weight || !height) {
+                document.getElementById('result').innerHTML = "<span style='color:red;'>يرجى إدخال الوزن والطول بشكل صحيح.</span>";
+                return;
+            }
+
+
+            let bmi = (weight / (height * height)).toFixed(1);
+            let water = (weight * 0.033).toFixed(1);
+            let status = "";
+
+
+            if (bmi < 18.5) status = "نقص في الوزن";
+            else if (bmi < 24.9) status = "وزن مثالي ورائع!";
+            else if (bmi < 29.9) status = "زيادة خفيفة في الوزن";
+            else status = "سمنة - ينصح بمراجعة نمط الغذائي";
+
+
+            document.getElementById('result').innerHTML = `
+                <p>مؤشر كتلة الجسم: <span style="color:var(--primary-color);">${bmi}</span> (${status})</p>
+                <p style="margin-top:0.5rem;">احتياجك اليومي التقريبي من الماء: <span style="color:var(--secondary-color);">${water} ليتر</span> يومياً 💧</p>
+            `;
+        }
+    </script>
+    </footer>
+    <div style="text-align: center; width: 100%; margin-top: 20px;">
+    جميع الحقوق محفوظة © 2026 SmartBite-hafsa altauuni
+        </div>
+</body>
+</html>
